@@ -1,0 +1,384 @@
+<!-- Never Stop Blowing Up - Roll20 Character Sheet -->
+<!-- CSE Mode (legacy: false) -->
+
+<div class="sheet-container">
+
+    <!-- ==================== HEADER ==================== -->
+    <div class="sheet-header">
+        <div class="sheet-title">Never Stop Blowing Up</div>
+        <div class="sheet-header-fields">
+            <div class="sheet-header-field">
+                <label>Action Hero Name</label>
+                <input type="text" name="attr_character_name" class="sheet-hero-name" spellcheck="false" />
+            </div>
+            <div class="sheet-header-field">
+                <label>Catchphrase</label>
+                <input type="text" name="attr_catchphrase" class="sheet-catchphrase" spellcheck="false" />
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TABS ==================== -->
+    <input type="radio" name="attr_tab" id="nsbu-tab-1" class="sheet-tab-btn" value="1" checked />
+    <label for="nsbu-tab-1" class="sheet-tab-label">Character</label>
+    <input type="radio" name="attr_tab" id="nsbu-tab-2" class="sheet-tab-btn" value="2" />
+    <label for="nsbu-tab-2" class="sheet-tab-label">Abilities</label>
+    <input type="radio" name="attr_tab" id="nsbu-tab-3" class="sheet-tab-btn" value="3" />
+    <label for="nsbu-tab-3" class="sheet-tab-label">Notes</label>
+
+    <!-- ==================== CHARACTER TAB ==================== -->
+    <div class="sheet-tab-content sheet-tab1">
+
+        <!-- Skills Grid -->
+        <div class="sheet-section-banner">Skills</div>
+        <div class="sheet-skills-grid">
+
+            <!-- Row 1: Stunts, Brawl, Tough -->
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_stunts_diehalf" value="2" />
+                <input type="hidden" name="attr_stunts_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_stunts" class="sheet-die-face" value="&{template:nsbu} {{name=Stunts}} {{charname=@{character_name}}} {{roll=[[@{stunts_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Stunts</span>
+                        <span name="attr_stunts_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_stunts_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_brawl_diehalf" value="2" />
+                <input type="hidden" name="attr_brawl_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_brawl" class="sheet-die-face" value="&{template:nsbu} {{name=Brawl}} {{charname=@{character_name}}} {{roll=[[@{brawl_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Brawl</span>
+                        <span name="attr_brawl_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_brawl_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_tough_diehalf" value="2" />
+                <input type="hidden" name="attr_tough_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_tough" class="sheet-die-face" value="&{template:nsbu} {{name=Tough}} {{charname=@{character_name}}} {{roll=[[@{tough_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Tough</span>
+                        <span name="attr_tough_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_tough_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 2: Tech, Weapons, Drive -->
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_tech_diehalf" value="2" />
+                <input type="hidden" name="attr_tech_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_tech" class="sheet-die-face" value="&{template:nsbu} {{name=Tech}} {{charname=@{character_name}}} {{roll=[[@{tech_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Tech</span>
+                        <span name="attr_tech_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_tech_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_weapons_diehalf" value="2" />
+                <input type="hidden" name="attr_weapons_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_weapons" class="sheet-die-face" value="&{template:nsbu} {{name=Weapons}} {{charname=@{character_name}}} {{roll=[[@{weapons_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Weapons</span>
+                        <span name="attr_weapons_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_weapons_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_drive_diehalf" value="2" />
+                <input type="hidden" name="attr_drive_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_drive" class="sheet-die-face" value="&{template:nsbu} {{name=Drive}} {{charname=@{character_name}}} {{roll=[[@{drive_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Drive</span>
+                        <span name="attr_drive_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_drive_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 3: Sneak, Wits, Hot -->
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_sneak_diehalf" value="2" />
+                <input type="hidden" name="attr_sneak_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_sneak" class="sheet-die-face" value="&{template:nsbu} {{name=Sneak}} {{charname=@{character_name}}} {{roll=[[@{sneak_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Sneak</span>
+                        <span name="attr_sneak_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_sneak_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_wits_diehalf" value="2" />
+                <input type="hidden" name="attr_wits_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_wits" class="sheet-die-face" value="&{template:nsbu} {{name=Wits}} {{charname=@{character_name}}} {{roll=[[@{wits_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Wits</span>
+                        <span name="attr_wits_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_wits_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="sheet-skill-box">
+                <input type="hidden" name="attr_hot_diehalf" value="2" />
+                <input type="hidden" name="attr_hot_dienum" value="4" />
+                <div class="sheet-die-group">
+                    <button type="roll" name="roll_hot" class="sheet-die-face" value="&{template:nsbu} {{name=Hot}} {{charname=@{character_name}}} {{roll=[[@{hot_die}]]}}">&nbsp;</button>
+                    <div class="sheet-die-overlay">
+                        <span class="sheet-die-skillname">Hot</span>
+                        <span name="attr_hot_die" class="sheet-die-display"></span>
+                    </div>
+                    <select name="attr_hot_die" class="sheet-die-picker">
+                        <option value="d4" selected="selected">d4</option>
+                        <option value="d6">d6</option>
+                        <option value="d8">d8</option>
+                        <option value="d10">d10</option>
+                        <option value="d12">d12</option>
+                        <option value="d20">d20</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Turbo Tokens -->
+        <div class="sheet-section-banner">Turbo Tokens</div>
+        <div class="sheet-turbo-section">
+            <div class="sheet-turbo-content">
+                <span class="sheet-turbo-label">Turbo Tokens</span>
+                <button type="action" name="act_turbo_minus" class="sheet-turbo-btn">-</button>
+                <input type="number" name="attr_turbo_tokens" class="sheet-turbo-tokens" value="0" min="0" />
+                <button type="action" name="act_turbo_plus" class="sheet-turbo-btn">+</button>
+            </div>
+        </div>
+
+        <!-- Injury -->
+        <div class="sheet-section-banner">Injury</div>
+        <div class="sheet-injury-section">
+            <div class="sheet-injury-levels">
+                <input type="radio" name="attr_injury" id="nsbu-inj-0" class="sheet-injury-level" value="0" checked />
+                <label for="nsbu-inj-0" class="sheet-injury-label">None</label>
+                <input type="radio" name="attr_injury" id="nsbu-inj-1" class="sheet-injury-level" value="1" />
+                <label for="nsbu-inj-1" class="sheet-injury-label">1. Superficial</label>
+                <input type="radio" name="attr_injury" id="nsbu-inj-2" class="sheet-injury-level" value="2" />
+                <label for="nsbu-inj-2" class="sheet-injury-label">2. Severe</label>
+                <input type="radio" name="attr_injury" id="nsbu-inj-3" class="sheet-injury-level" value="3" />
+                <label for="nsbu-inj-3" class="sheet-injury-label">3. Adrenalized</label>
+                <input type="radio" name="attr_injury" id="nsbu-inj-4" class="sheet-injury-level" value="4" />
+                <label for="nsbu-inj-4" class="sheet-injury-label">Incapacitated</label>
+                <input type="radio" name="attr_injury" id="nsbu-inj-5" class="sheet-injury-level" value="5" />
+                <label for="nsbu-inj-5" class="sheet-injury-label">Dead</label>
+            </div>
+        </div>
+
+        <!-- Group Suites -->
+        <div class="sheet-section-banner">Group Suites</div>
+        <fieldset class="repeating_groupsuites">
+            <div class="sheet-ability-row">
+                <div class="sheet-ability-info">
+                    <input type="text" name="attr_suitename" class="sheet-ability-name-input" spellcheck="false" placeholder="Suite ability name" />
+                    <textarea name="attr_suitedesc" class="sheet-ability-desc" spellcheck="false" placeholder="Description"></textarea>
+                </div>
+            </div>
+        </fieldset>
+
+    </div>
+
+    <!-- ==================== ABILITIES TAB ==================== -->
+    <div class="sheet-tab-content sheet-tab2">
+
+        <div class="sheet-section-banner">Abilities</div>
+        <p class="sheet-abilities-hint">At the end of each session, spend remaining Turbo Tokens to purchase extra abilities (2 tokens each).</p>
+        <fieldset class="repeating_abilities">
+            <div class="sheet-ability-row">
+                <div class="sheet-ability-info">
+                    <input type="text" name="attr_abilityname" class="sheet-ability-name-input" spellcheck="false" placeholder="Ability name" />
+                    <textarea name="attr_abilitydesc" class="sheet-ability-desc" spellcheck="false" placeholder="Description"></textarea>
+                </div>
+                <input type="checkbox" name="attr_abilityused" class="sheet-ability-used" value="1" />
+                <label class="sheet-ability-used-label" title="Once per episode (mark as used)"></label>
+            </div>
+        </fieldset>
+
+    </div>
+
+    <!-- ==================== NOTES TAB ==================== -->
+    <div class="sheet-tab-content sheet-tab3">
+
+        <div class="sheet-section-banner">Notes</div>
+        <div class="sheet-notes-section">
+            <div class="sheet-episode-row">
+                <label>Episode</label>
+                <input type="number" name="attr_episode" class="sheet-episode-input" value="1" min="1" />
+            </div>
+            <textarea name="attr_notes" spellcheck="false" placeholder="Session notes, backstory, gear, contacts..."></textarea>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ==================== ROLL TEMPLATE ==================== -->
+<rolltemplate class="sheet-rolltemplate-nsbu">
+    {{#rollGreater() roll 0}}
+    <div class="sheet-roll-container">
+        <div class="sheet-roll-header">{{name}}</div>
+        <div class="sheet-roll-body">
+            <div class="sheet-roll-result">{{roll}}</div>
+            {{#rollWasCrit() roll}}
+            <div class="sheet-roll-blowup">BLOWS UP!</div>
+            {{/rollWasCrit() roll}}
+        </div>
+        {{#charname}}<div class="sheet-roll-charname">{{charname}}</div>{{/charname}}
+    </div>
+    {{/rollGreater() roll 0}}
+</rolltemplate>
+
+<!-- ==================== SHEETWORKERS ==================== -->
+<script type="text/worker">
+    const skills = ["stunts", "brawl", "tough", "tech", "weapons", "drive", "sneak", "wits", "hot"];
+
+    const dieToHalf = { "d4": 2, "d6": 3, "d8": 4, "d10": 5, "d12": 6, "d20": 10 };
+    const dieToNum  = { "d4": 4, "d6": 6, "d8": 8, "d10": 10, "d12": 12, "d20": 20 };
+
+    skills.forEach(function(skill) {
+        on("change:" + skill + "_die", function() {
+            getAttrs([skill + "_die"], function(values) {
+                var die = values[skill + "_die"] || "d4";
+                var attrs = {};
+                attrs[skill + "_diehalf"] = dieToHalf[die] || 2;
+                attrs[skill + "_dienum"] = dieToNum[die] || 4;
+                setAttrs(attrs);
+            });
+        });
+    });
+
+    on("sheet:opened", function() {
+        var attrList = [];
+        skills.forEach(function(skill) {
+            attrList.push(skill + "_die");
+            attrList.push(skill + "_diehalf");
+            attrList.push(skill + "_dienum");
+        });
+        attrList.push("turbo_tokens");
+        attrList.push("injury");
+
+        getAttrs(attrList, function(values) {
+            var updates = {};
+
+            skills.forEach(function(skill) {
+                var die = values[skill + "_die"] || "d4";
+                if (!values[skill + "_diehalf"]) {
+                    updates[skill + "_diehalf"] = dieToHalf[die] || 2;
+                }
+                if (!values[skill + "_dienum"]) {
+                    updates[skill + "_dienum"] = dieToNum[die] || 4;
+                }
+            });
+
+            if (!values["turbo_tokens"] && values["turbo_tokens"] !== "0") {
+                updates["turbo_tokens"] = 0;
+            }
+            if (!values["injury"] && values["injury"] !== "0") {
+                updates["injury"] = 0;
+            }
+
+            if (Object.keys(updates).length > 0) {
+                setAttrs(updates);
+            }
+        });
+    });
+
+    on("clicked:turbo_minus", function() {
+        getAttrs(["turbo_tokens"], function(values) {
+            var current = parseInt(values["turbo_tokens"], 10) || 0;
+            if (current > 0) {
+                setAttrs({ "turbo_tokens": current - 1 });
+            }
+        });
+    });
+
+    on("clicked:turbo_plus", function() {
+        getAttrs(["turbo_tokens"], function(values) {
+            var current = parseInt(values["turbo_tokens"], 10) || 0;
+            setAttrs({ "turbo_tokens": current + 1 });
+        });
+    });
+</script>
