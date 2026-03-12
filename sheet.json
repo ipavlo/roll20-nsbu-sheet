@@ -1,0 +1,22 @@
+{
+    "html": "sheet.html",
+    "css": "sheet.css",
+    "authors": "Custom",
+    "roll20userid": "",
+    "preview": "preview.png",
+    "instructions": "Character sheet for **Never Stop Blowing Up** (Dimension 20). Based on the Kids on Bikes system with modifications.\n\n**Skills:** 9 skills (Stunts, Brawl, Tough, Tech, Weapons, Drive, Sneak, Wits, Hot) starting at d4 and blowing up through d6/d8/d10/d12/d20.\n\n**Turbo Tokens:** Gained on failed checks, spent to boost die rolls.\n\n**Injury Levels:** Superficial → Severe → Adrenalized → Incapacitated/Dead.\n\nUse the tabs to switch between Character, Abilities, and Notes.",
+    "legacy": false,
+    "useroptions": [
+        {
+            "attribute": "npc",
+            "displayname": "NPC Mode",
+            "type": "select",
+            "options": [
+                "PC|0",
+                "NPC|1"
+            ],
+            "default": "0",
+            "description": "Changes the sheet to NPC mode for simplified tracking."
+        }
+    ]
+}

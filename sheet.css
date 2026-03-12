@@ -1,0 +1,1176 @@
+/* ==========================================================================
+   NEVER STOP BLOWING UP - Roll20 Character Sheet CSS
+   A Dimension 20 RPG by Dropout / Brennan Lee Mulligan
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css?family=Bebas+Neue|Oswald:400,700|Roboto:400,700&display=swap');
+
+/* ==========================================================================
+   CSS Custom Properties & Base Reset
+   ========================================================================== */
+
+.charsheet {
+    --color-bg-dark: #2d2d2d;
+    --color-bg-darker: #1a1a1a;
+    --color-bg-card: #1a1a1a;
+    --color-red: #c41e1e;
+    --color-red-dark: #8b1515;
+    --color-red-bright: #e02525;
+    --color-gold: #e8b923;
+    --color-gold-dim: #b8931c;
+    --color-cyan: #00d4ff;
+    --color-text: #f0f0f0;
+    --color-text-dim: #aaaaaa;
+    --color-border: #444444;
+    --color-border-light: #555555;
+    --color-green: #4caf50;
+    --color-yellow: #e8b923;
+    --color-orange: #ff9800;
+    --color-dead: #1a0000;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-heading: 'Oswald', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+}
+
+/* ==========================================================================
+   Main Container
+   ========================================================================== */
+
+.charsheet .sheet-container {
+    background-color: var(--color-bg-dark);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.03) 2px,
+            rgba(0, 0, 0, 0.03) 4px
+        );
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.4;
+    min-width: 800px;
+    max-width: 900px;
+    padding: 0 0 20px 0;
+    box-sizing: border-box;
+}
+
+.charsheet .sheet-container *,
+.charsheet .sheet-container *::before,
+.charsheet .sheet-container *::after {
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   Header Area
+   ========================================================================== */
+
+.charsheet .sheet-header {
+    background-color: var(--color-red);
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 10px,
+            rgba(0, 0, 0, 0.1) 10px,
+            rgba(0, 0, 0, 0.1) 20px
+        );
+    padding: 20px 24px 16px;
+    text-align: center;
+    border-bottom: 4px solid var(--color-red-dark);
+    position: relative;
+}
+
+.charsheet .sheet-title {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height: 1;
+    margin: 0 0 12px 0;
+    text-shadow:
+        2px 2px 0 rgba(0, 0, 0, 0.5),
+        4px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.charsheet .sheet-header-fields {
+    display: flex;
+    gap: 16px;
+    align-items: flex-end;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.charsheet .sheet-header-field {
+    flex: 1;
+    text-align: left;
+}
+
+.charsheet .sheet-header-field label {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 2px;
+}
+
+.charsheet .sheet-hero-name {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 700;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 2px 4px;
+    width: 100%;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.charsheet .sheet-hero-name:focus {
+    border-bottom-color: var(--color-gold);
+}
+
+.charsheet .sheet-catchphrase {
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-style: italic;
+    color: var(--color-gold);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(232, 185, 35, 0.4);
+    padding: 2px 4px;
+    width: 100%;
+    outline: none;
+}
+
+.charsheet .sheet-catchphrase:focus {
+    border-bottom-color: var(--color-gold);
+}
+
+/* ==========================================================================
+   Tab System
+   Radio inputs and span labels are flat siblings inside .sheet-container.
+   Clicking the radio selects the tab; the adjacent span gets active styling.
+   The ~ selector reaches .sheet-tab-content divs further down.
+   ========================================================================== */
+
+/* Hide the radio dot but keep it clickable via absolute positioning */
+.charsheet .sheet-tab-btn {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.charsheet .sheet-tab-label {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-dim);
+    background: #1f1f1f;
+    border: none;
+    border-bottom: 3px solid var(--color-border);
+    padding: 12px 20px 10px;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.charsheet .sheet-tab-label:hover {
+    color: var(--color-text);
+    background: rgba(196, 30, 30, 0.1);
+}
+
+/* Active tab label: input:checked + adjacent span */
+.charsheet .sheet-tab-btn:checked + .sheet-tab-label {
+    color: #ffffff;
+    border-bottom-color: var(--color-red);
+    background: rgba(196, 30, 30, 0.15);
+    text-shadow: 0 0 10px rgba(196, 30, 30, 0.4);
+}
+
+/* Tab Content Visibility */
+.charsheet .sheet-tab-content {
+    display: none;
+    padding: 20px 24px;
+}
+
+.charsheet .sheet-tab-btn[value="1"]:checked ~ .sheet-tab1 {
+    display: block;
+}
+
+.charsheet .sheet-tab-btn[value="2"]:checked ~ .sheet-tab2 {
+    display: block;
+}
+
+.charsheet .sheet-tab-btn[value="3"]:checked ~ .sheet-tab3 {
+    display: block;
+}
+
+/* ==========================================================================
+   Section Banners (Red Gradient Dividers)
+   ========================================================================== */
+
+.charsheet .sheet-section-banner {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--color-red) 0%, var(--color-red-dark) 100%);
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 8px,
+            rgba(0, 0, 0, 0.08) 8px,
+            rgba(0, 0, 0, 0.08) 16px
+        ),
+        linear-gradient(135deg, var(--color-red) 0%, var(--color-red-dark) 100%);
+    padding: 8px 16px;
+    margin: 0 0 16px 0;
+    border-left: 4px solid var(--color-gold);
+}
+
+/* ==========================================================================
+   Skills Grid
+   ========================================================================== */
+
+.charsheet .sheet-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Skill Box: centers the die group within the grid cell ---------- */
+
+.charsheet .sheet-skill-box {
+    display: flex;
+    justify-content: center;
+}
+
+/* ---------- Die Group: fixed square + dropdown section beside it ---------- */
+
+.charsheet .sheet-die-group {
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.charsheet .sheet-die-group:hover {
+    box-shadow:
+        0 0 20px rgba(232, 185, 35, 0.45),
+        0 4px 14px rgba(0, 0, 0, 0.35);
+    transform: translateY(-1px);
+}
+
+/* The clickable roll button — fixed square */
+.charsheet .sheet-die-face {
+    width: 120px;
+    height: 120px;
+    flex-shrink: 0;
+    background: var(--color-gold);
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    display: block;
+    position: relative;
+    color: transparent;
+    font-size: 0;
+    transition: filter 0.15s;
+}
+
+.charsheet .sheet-die-face:hover {
+    filter: brightness(1.06);
+}
+
+.charsheet .sheet-die-face:active {
+    filter: brightness(0.9);
+}
+
+/* Gradient inset ring: red at edges fading to gold */
+.charsheet .sheet-die-face::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 10px 0 0 10px;
+    border: 5px solid transparent;
+    background:
+        linear-gradient(var(--color-gold), var(--color-gold)) padding-box,
+        linear-gradient(135deg, var(--color-red) 0%, var(--color-red) 30%, var(--color-gold) 100%) border-box;
+    pointer-events: none;
+}
+
+/* Overlay: skill name + die value centered on the square */
+.charsheet .sheet-die-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    gap: 4px;
+}
+
+/* Skill name — large red */
+.charsheet .sheet-die-skillname {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--color-red);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+/* Die value — smaller red */
+.charsheet .sheet-die-display {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    color: var(--color-red);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+
+/* ---------- Dropdown section beside the square ---------- */
+
+.charsheet .sheet-die-picker {
+    width: 30px;
+    flex-shrink: 0;
+    height: auto;
+    background: rgba(170, 130, 15, 0.9);
+    color: transparent;
+    border: none;
+    border-left: 2px solid rgba(196, 30, 30, 0.35);
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+    font-size: 0;
+    transition: background 0.15s;
+    z-index: 2;
+}
+
+.charsheet .sheet-die-picker:hover {
+    background: rgba(150, 110, 10, 1);
+}
+
+.charsheet .sheet-die-picker:focus {
+    background: rgba(196, 30, 30, 0.3);
+}
+
+/* Arrow indicator over the dropdown strip */
+.charsheet .sheet-die-group::after {
+    content: '\25BC';
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 30px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-red);
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Dropdown options readable when opened */
+.charsheet .sheet-die-picker option {
+    background: var(--color-bg-darker);
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 14px;
+    padding: 4px 8px;
+}
+
+/* ==========================================================================
+   Turbo Tokens
+   ========================================================================== */
+
+.charsheet .sheet-turbo-section {
+    margin-bottom: 20px;
+}
+
+.charsheet .sheet-turbo-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    gap: 16px;
+}
+
+.charsheet .sheet-turbo-label {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--color-gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.charsheet .sheet-turbo-tokens {
+    width: 80px;
+    height: 80px;
+    font-family: var(--font-display);
+    font-size: 42px;
+    color: var(--color-gold);
+    text-align: center;
+    background: var(--color-bg-darker);
+    border: 3px solid var(--color-gold);
+    border-radius: var(--radius-lg);
+    outline: none;
+    box-shadow:
+        0 0 15px rgba(232, 185, 35, 0.2),
+        inset 0 0 10px rgba(232, 185, 35, 0.05);
+    -moz-appearance: textfield;
+}
+
+.charsheet .sheet-turbo-tokens:focus {
+    border-color: var(--color-gold);
+    box-shadow:
+        0 0 20px rgba(232, 185, 35, 0.4),
+        0 0 40px rgba(232, 185, 35, 0.1),
+        inset 0 0 10px rgba(232, 185, 35, 0.1);
+}
+
+.charsheet .sheet-turbo-tokens::-webkit-inner-spin-button,
+.charsheet .sheet-turbo-tokens::-webkit-outer-spin-button {
+    display: none;
+}
+
+.charsheet .sheet-turbo-btn {
+    width: 44px;
+    height: 44px;
+    font-family: var(--font-display);
+    font-size: 28px;
+    color: var(--color-bg-darker);
+    background: var(--color-gold);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    line-height: 1;
+    padding: 0;
+}
+
+.charsheet .sheet-turbo-btn:hover {
+    background: #f5cc3a;
+    transform: scale(1.08);
+}
+
+.charsheet .sheet-turbo-btn:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Injury Tracker
+   ========================================================================== */
+
+.charsheet .sheet-injury-section {
+    margin-bottom: 20px;
+}
+
+.charsheet .sheet-injury-levels {
+    display: flex;
+    gap: 0;
+    padding: 8px 16px;
+    justify-content: center;
+}
+
+.charsheet .sheet-injury-level {
+    display: none;
+}
+
+.charsheet .sheet-injury-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border: 1px solid var(--color-border);
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
+    position: relative;
+}
+
+.charsheet .sheet-injury-label:first-of-type {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.charsheet .sheet-injury-label:last-of-type {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.charsheet .sheet-injury-label + .sheet-injury-label {
+    border-left: none;
+}
+
+/* Injury label indicator dot */
+.charsheet .sheet-injury-label::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+/* None / Healthy */
+.charsheet .sheet-injury-label:nth-of-type(1) {
+    color: var(--color-green);
+    background: rgba(76, 175, 80, 0.05);
+}
+
+/* Superficial */
+.charsheet .sheet-injury-label:nth-of-type(2) {
+    color: var(--color-yellow);
+    background: rgba(232, 185, 35, 0.05);
+}
+
+/* Severe */
+.charsheet .sheet-injury-label:nth-of-type(3) {
+    color: var(--color-orange);
+    background: rgba(255, 152, 0, 0.05);
+}
+
+/* Adrenalized */
+.charsheet .sheet-injury-label:nth-of-type(4) {
+    color: var(--color-red-bright);
+    background: rgba(224, 37, 37, 0.05);
+}
+
+/* Incapacitated */
+.charsheet .sheet-injury-label:nth-of-type(5) {
+    color: #cc3333;
+    background: rgba(26, 0, 0, 0.3);
+}
+
+/* Dead */
+.charsheet .sheet-injury-label:nth-of-type(6) {
+    color: #661111;
+    background: rgba(26, 0, 0, 0.5);
+}
+
+/* Active / checked injury state: use adjacent sibling since input+label pairs alternate */
+.charsheet .sheet-injury-level:checked + .sheet-injury-label {
+    border-color: currentColor;
+    box-shadow: 0 0 10px currentColor;
+    z-index: 1;
+}
+
+.charsheet .sheet-injury-level:checked + .sheet-injury-label::before {
+    background: currentColor;
+}
+
+/* ==========================================================================
+   Abilities Section (Repeating)
+   ========================================================================== */
+
+.charsheet .sheet-abilities-section {
+    margin-bottom: 20px;
+}
+
+.charsheet .sheet-abilities-section fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.charsheet .sheet-ability-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+}
+
+.charsheet .sheet-ability-row:hover {
+    border-color: var(--color-border-light);
+}
+
+.charsheet .sheet-ability-info {
+    flex: 1;
+}
+
+.charsheet .sheet-ability-name-input {
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-gold);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(232, 185, 35, 0.3);
+    padding: 2px 4px;
+    width: 100%;
+    outline: none;
+    text-transform: uppercase;
+}
+
+.charsheet .sheet-ability-name-input:focus {
+    border-bottom-color: var(--color-gold);
+}
+
+.charsheet .sheet-ability-desc {
+    font-size: 13px;
+    color: var(--color-text-dim);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 6px 8px;
+    width: 100%;
+    min-height: 50px;
+    resize: vertical;
+    outline: none;
+    margin-top: 6px;
+    font-family: var(--font-body);
+}
+
+.charsheet .sheet-ability-desc:focus {
+    border-color: var(--color-gold-dim);
+}
+
+.charsheet .sheet-ability-used {
+    display: none;
+}
+
+.charsheet .sheet-ability-used-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-top: 4px;
+    background: var(--color-bg-darker);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 18px;
+    color: transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+}
+
+.charsheet .sheet-ability-used-label::after {
+    content: '\2713';
+}
+
+.charsheet .sheet-ability-used-label:hover {
+    border-color: var(--color-border-light);
+}
+
+.charsheet .sheet-ability-used:checked + .sheet-ability-used-label,
+.charsheet .sheet-ability-used:checked ~ .sheet-ability-used-label {
+    background: var(--color-red);
+    border-color: var(--color-red);
+    color: #ffffff;
+}
+
+/* Repeating section add/remove buttons */
+.charsheet .repcontainer .repcontrol .btn {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.charsheet .repcontrol .btn[name="add"] {
+    background: var(--color-red);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 6px 16px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.charsheet .repcontrol .btn[name="add"]:hover {
+    background: var(--color-red-bright);
+}
+
+/* ==========================================================================
+   Abilities Hint
+   ========================================================================== */
+
+.charsheet .sheet-abilities-hint {
+    color: var(--color-text-dim);
+    font-size: 13px;
+    margin: 0 0 12px 0;
+}
+
+/* ==========================================================================
+   Notes Section
+   ========================================================================== */
+
+.charsheet .sheet-episode-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.charsheet .sheet-episode-input {
+    width: 60px;
+    text-align: center;
+}
+
+.charsheet .sheet-notes-section {
+    margin-bottom: 20px;
+}
+
+.charsheet .sheet-notes-section textarea {
+    width: 100%;
+    min-height: 180px;
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+}
+
+.charsheet .sheet-notes-section textarea:focus {
+    border-color: var(--color-gold-dim);
+    box-shadow: 0 0 8px rgba(232, 185, 35, 0.15);
+}
+
+/* ==========================================================================
+   General Input Styling
+   ========================================================================== */
+
+.charsheet input[type="text"],
+.charsheet input[type="number"] {
+    background: transparent;
+    color: var(--color-text);
+    border: none;
+    border-bottom: 1px solid var(--color-border-light);
+    padding: 4px 6px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.charsheet input[type="text"]:focus,
+.charsheet input[type="number"]:focus {
+    border-bottom-color: var(--color-gold);
+    box-shadow: 0 1px 0 var(--color-gold);
+}
+
+.charsheet select {
+    background: var(--color-bg-darker);
+    color: var(--color-text);
+    border: 1px solid var(--color-gold-dim);
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.charsheet select:focus {
+    border-color: var(--color-gold);
+    box-shadow: 0 0 6px rgba(232, 185, 35, 0.3);
+}
+
+.charsheet textarea {
+    background: var(--color-bg-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+}
+
+.charsheet textarea:focus {
+    border-color: var(--color-gold-dim);
+    box-shadow: 0 0 8px rgba(232, 185, 35, 0.15);
+}
+
+/* ==========================================================================
+   Number Input Spinner Arrows
+   ========================================================================== */
+
+.charsheet input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.charsheet input[type="number"]:hover {
+    -moz-appearance: initial;
+}
+
+.charsheet input[type="number"]::-webkit-inner-spin-button,
+.charsheet input[type="number"]::-webkit-outer-spin-button {
+    display: none;
+}
+
+.charsheet input[type="number"]:hover::-webkit-inner-spin-button,
+.charsheet input[type="number"]:hover::-webkit-outer-spin-button {
+    display: inline;
+}
+
+/* ==========================================================================
+   Labels
+   ========================================================================== */
+
+.charsheet label {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-text-dim);
+    display: block;
+    margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   Character Info Fields (below header, in tab content)
+   ========================================================================== */
+
+.charsheet .sheet-charinfo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 16px 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.charsheet .sheet-charinfo label {
+    margin-bottom: 4px;
+}
+
+.charsheet .sheet-charinfo input[type="text"],
+.charsheet .sheet-charinfo input[type="number"] {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Roll Template: nsbu
+   ========================================================================== */
+
+
+/* --- Base card --- */
+.sheet-rolltemplate-nsbu {
+    background: #1a1a1a;
+    border: 1px solid #444444;
+    border-top: 4px solid #c41e1e;
+    border-radius: 6px;
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+    color: #f0f0f0;
+    box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.5),
+        0 1px 4px rgba(0, 0, 0, 0.3);
+    max-width: 300px;
+}
+
+.sheet-rolltemplate-nsbu .sheet-roll-container {
+    padding: 0;
+}
+
+/* --- Header bar --- */
+.sheet-rolltemplate-nsbu .sheet-roll-header {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: #c41e1e;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            transparent,
+            transparent 6px,
+            rgba(0, 0, 0, 0.08) 6px,
+            rgba(0, 0, 0, 0.08) 12px
+        );
+    padding: 8px 14px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Body --- */
+.sheet-rolltemplate-nsbu .sheet-roll-body {
+    padding: 16px 14px;
+    text-align: center;
+    position: relative;
+}
+
+/* --- Roll result number --- */
+.sheet-rolltemplate-nsbu .sheet-roll-result {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: #e8b923;
+    line-height: 1;
+    padding: 6px 0;
+    text-shadow:
+        0 0 10px rgba(232, 185, 35, 0.3),
+        0 0 20px rgba(232, 185, 35, 0.1);
+}
+
+/* Inline roll: normal */
+.sheet-rolltemplate-nsbu .sheet-roll-result .inlinerollresult {
+    font-size: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #e8b923;
+    font-weight: normal;
+}
+
+/* "BLOWS UP!" text shown on crit */
+.sheet-rolltemplate-nsbu .sheet-roll-blowup {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: #ff4400;
+    text-transform: uppercase;
+    letter-spacing: 6px;
+    padding: 4px 0 2px;
+    line-height: 1;
+}
+
+/* Normal (non-crit) inline roll styling */
+.sheet-rolltemplate-nsbu .sheet-roll-result .inlinerollresult.fullfail {
+    color: #666666;
+    text-shadow: none;
+}
+
+/* --- Character name footer --- */
+.sheet-rolltemplate-nsbu .sheet-roll-charname {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: #777777;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-top: 1px solid #333333;
+    text-align: right;
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.charsheet .sheet-divider {
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--color-red) 15%,
+        var(--color-red) 85%,
+        transparent 100%
+    );
+    margin: 16px 0;
+    border: none;
+}
+
+.charsheet .sheet-flex-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.charsheet .sheet-flex-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.charsheet .sheet-text-center {
+    text-align: center;
+}
+
+.charsheet .sheet-text-gold {
+    color: var(--color-gold);
+}
+
+.charsheet .sheet-text-cyan {
+    color: var(--color-cyan);
+}
+
+/* ==========================================================================
+   Buttons (General)
+   ========================================================================== */
+
+.charsheet button[type="roll"]:not(.sheet-die-face) {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background: var(--color-red);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.charsheet button[type="roll"]:not(.sheet-die-face):hover {
+    background: var(--color-red-bright);
+    transform: scale(1.03);
+    box-shadow:
+        0 2px 8px rgba(196, 30, 30, 0.4),
+        0 0 12px rgba(232, 185, 35, 0.15);
+}
+
+.charsheet button[type="roll"]:not(.sheet-die-face):active {
+    transform: scale(0.97);
+    box-shadow: none;
+}
+
+/* ==========================================================================
+   Scrollbar Styling (Webkit)
+   ========================================================================== */
+
+.charsheet ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.charsheet ::-webkit-scrollbar-track {
+    background: var(--color-bg-darker);
+}
+
+.charsheet ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+
+.charsheet ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-light);
+}
+
+/* ==========================================================================
+   Additional Character Details (Level, XP, etc.)
+   ========================================================================== */
+
+.charsheet .sheet-stat-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.charsheet .sheet-stat-block {
+    flex: 1;
+    text-align: center;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+}
+
+.charsheet .sheet-stat-block label {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.charsheet .sheet-stat-block input[type="number"] {
+    width: 60px;
+    text-align: center;
+    font-size: 22px;
+    font-family: var(--font-display);
+    color: var(--color-text);
+    border-bottom-color: var(--color-border-light);
+}
+
+/* ==========================================================================
+   Section Spacing & Layout Polish
+   ========================================================================== */
+
+.charsheet .sheet-section {
+    margin-bottom: 20px;
+}
+
+.charsheet h2,
+.charsheet h3 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.charsheet h2 {
+    font-size: 18px;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 6px;
+}
+
+.charsheet h3 {
+    font-size: 15px;
+    color: var(--color-gold);
+}
+
+/* ==========================================================================
+   Hover & Focus Accessibility
+   ========================================================================== */
+
+.charsheet *:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+}
+
+.charsheet input:focus-visible,
+.charsheet select:focus-visible,
+.charsheet textarea:focus-visible,
+.charsheet button:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 1px;
+}
